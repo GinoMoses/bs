@@ -28,7 +28,7 @@ func Register(s *discordgo.Session) {
 	})
 
 	for _, cmd := range allCommands {
-		created, err := s.ApplicationCommandCreate(s.State.User.ID, "560527487310888970", cmd.def)
+		created, err := s.ApplicationCommandCreate(s.State.User.ID, "", cmd.def)
 		if err != nil {
 			log.Printf("Error registering command %s: %v\n", cmd.def.Name, err)
 			continue
