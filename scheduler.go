@@ -12,7 +12,7 @@ import (
 
 const (
 	imageDir  = "./images"
-	channelID = "YOUR_CHANNEL_ID"
+	channelID = "991707404209229865"
 )
 
 var weekdays = map[time.Weekday]string{
