@@ -19,7 +19,6 @@ func startTelemetry(s *discordgo.Session) {
 				log.Printf("Error fetching urine level: %v", err)
 			} else {
 				status := fmt.Sprintf("🚽 ISS urine tank: %s%% full", value)
-				log.Printf("Updating status: %s", status)
 				s.UpdateWatchStatus(0, status)
 			}
 			time.Sleep(30 * time.Second)
