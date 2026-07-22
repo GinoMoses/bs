@@ -10,7 +10,9 @@ func New(token string) (*discordgo.Session, error) {
 		return nil, err
 	}
 
-	session.Identify.Intents = discordgo.IntentsGuilds | discordgo.IntentsGuildMessages
+	session.Identify.Intents = discordgo.IntentsGuilds | 
+	discordgo.IntentsGuildMessages |
+	discordgo.IntentsMessageContent
 
 	return session, nil
 }

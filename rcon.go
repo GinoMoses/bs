@@ -11,6 +11,7 @@ import (
 
 	"github.com/bwmarrin/discordgo"
 	"github.com/dreamscached/minequery/v2"
+	"github.com/gorcon/rcon"
 )
 
 const (
@@ -23,6 +24,7 @@ const (
 func startMinecraft(s *discordgo.Session) {
 	go trackPlayerCount(s)
 	go tailLogs(s)
+	startRCON(s)
 }
 
 func trackPlayerCount(s *discordgo.Session) {
@@ -105,4 +107,43 @@ func readLog(s *discordgo.Session) error {
 			log.Printf("Failed to send log line: %v\n", err)
 		}
 	}
+}
+
+func startRCON(s *discordgo.Session) {
+	s.AddHandler(func(s *discordgo.Session, m *discordgo.MessageCreate) {
+		if m.Author.Bot || m.ChannelID != mcChannelID {
+			return
+		}
+
+		response, err := sendRCON(m.Content)
+		if err != nil {
+			s.ChannelMessageSend(mcChannelID, fmt.Sprintf("RCON error: %v", err))
+			return
+		}
+
+		if response == "" {
+			s.ChannelMessageSend(mcChannelID, "✅ Command executed.")
+			return
+		}
+
+		s.ChannelMessageSend(mcChannelID, fmt.Sprintf("```%s```", response))
+	})
+}
+
+func sendRCON(command string) (string, error) {
+	addr := fmt.Sprintf("localhost:%s", os.Getenv("RCON_PORT"))
+	password := os.Getenv("RCON_PASSWORD")
+
+	conn, err := rcon.Dial(addr, password)
+	if err != nil {
+		return "", fmt.Errorf("failed to connect to RCON: %w", err)
+	}
+	defer conn.Close()
+
+	response, err := conn.Execute(command)
+	if err != nil {
+		return "", fmt.Errorf("failed to execute command: %w", err)
+	}
+
+	return response, nil
 }
