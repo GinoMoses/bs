@@ -39,6 +39,7 @@ func main() {
 
 	startTelemetry(session)
 	startScheduler(session)
+	startMinecraft(session)
 
 	commands.Register(session)
 
