@@ -38,6 +38,7 @@ func main() {
 	defer session.Close()
 
 	startTelemetry(session)
+	startScheduler(session)
 
 	commands.Register(session)
 
