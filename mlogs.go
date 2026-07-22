@@ -92,12 +92,15 @@ func readLog(s *discordgo.Session) error {
 			continue
 		}
 
-		if strings.Contains(line, "keepalive") ||
+		if strings.Contains(line, "issued server command") {
+			_, err = s.ChannelMessageSend(mcChannelID, fmt.Sprintf("⚡ **%s**", line))
+		} else if strings.Contains(line, "keepalive") ||
 			strings.Contains(line, "PING") {
 			continue
+		} else {
+			_, err = s.ChannelMessageSend(mcChannelID, fmt.Sprintf("```%s```", line))
 		}
 
-		_, err = s.ChannelMessageSend(mcChannelID, fmt.Sprintf("```%s```", line))
 		if err != nil {
 			log.Printf("Failed to send log line: %v\n", err)
 		}
