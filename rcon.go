@@ -101,7 +101,7 @@ func readLog(s *discordgo.Session) error {
 			if len(parts) > 2 {
 				player := strings.Replace(parts[1], " joined the game", "", 1)
 				if err = db.PlayerJoined(strings.TrimSpace(player)); err != nil {
-					log.Printf("Failed to record join for %s: %v\n", err)
+					log.Printf("Failed to record join for %s: %v\n", player, err)
 				}
 			}
 		}
@@ -111,7 +111,7 @@ func readLog(s *discordgo.Session) error {
 			if len(parts) > 2 {
 				player := strings.Replace(parts[1], " left the game", "", 1)
 				if err = db.PlayerLeft(strings.TrimSpace(player)); err != nil {
-					log.Printf("Failed to record leave for %s: %v\n", err)
+					log.Printf("Failed to record leave for %s: %v\n", player, err)
 				}
 			}
 		}
