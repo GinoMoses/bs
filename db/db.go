@@ -19,7 +19,7 @@ func Init() {
 
 	_, err = DB.Exec(`
 		CREATE TABLE IF NOT EXISTS sessions (
-			id INTEGER PRIMARY key AUTOINCREMENT,
+			id INTEGER PRIMARY KEY AUTOINCREMENT,
 			player TEXT NOT NULL,
 			joined_at DATETIME NOT NULL,
 			left_at DATETIME,
