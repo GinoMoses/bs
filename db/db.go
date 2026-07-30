@@ -46,7 +46,7 @@ func PlayerLeft(player string) error {
 	var joinedAt time.Time
 	
 	err := DB.QueryRow(
-		`SELECT id, joined_at FROM sessions WHERE player = ? AND left+at IS NULL ORDER BY joined_at DESC LIMIT 1`,
+		`SELECT id, joined_at FROM sessions WHERE player = ? AND left_at IS NULL ORDER BY joined_at DESC LIMIT 1`,
 		player,
 	).Scan(&id, &joinedAt)
 	if err != nil {
