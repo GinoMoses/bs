@@ -11,6 +11,7 @@ import (
 	"github.com/GinoMoses/bs/bot"
 	"github.com/GinoMoses/bs/events"
 	"github.com/GinoMoses/bs/commands"
+	"github.com/GinoMoses/bs/db"
 )
 
 func main() {
@@ -18,6 +19,8 @@ func main() {
 	if err != nil {
 		log.Fatal("Error loading .env file")
 	}
+
+	db.Init()
 
 	token := os.Getenv("DISCORD_TOKEN")
 	if token == "" {

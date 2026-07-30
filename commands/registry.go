@@ -13,6 +13,7 @@ type command struct {
 
 var allCommands = []command {
 	{pingCommand, pingHandler},
+	{playtimeCommand, playtimeHandler},
 }
 
 var registeredCommands []*discordgo.ApplicationCommand

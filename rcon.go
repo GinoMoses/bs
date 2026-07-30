@@ -12,6 +12,8 @@ import (
 	"github.com/bwmarrin/discordgo"
 	"github.com/dreamscached/minequery/v2"
 	"github.com/gorcon/rcon"
+	
+	"github.com/GinoMoses/bs/db"
 )
 
 const (
@@ -92,6 +94,26 @@ func readLog(s *discordgo.Session) error {
 		line = strings.TrimSpace(line)
 		if line == "" {
 			continue
+		}
+
+		if strings.Contains(line, "joined the game") {
+			parts := strings.Split(line, ": ")
+			if len(parts) > 2 {
+				player := strings.Replace(parts[1], " joined the game", "", 1)
+				if err = db.PlayerJoined(strings.TrimSpace(player)); err != nil {
+					log.Printf("Failed to record join for %s: %v\n", err)
+				}
+			}
+		}
+
+		if strings.Contains(line, "left the game") {
+			parts := strings.Split(line, ": ")
+			if len(parts) > 2 {
+				player := strings.Replace(parts[1], " left the game", "", 1)
+				if err = db.PlayerLeft(strings.TrimSpace(player)); err != nil {
+					log.Printf("Failed to record leave for %s: %v\n", err)
+				}
+			}
 		}
 
 		if strings.Contains(line, "issued server command") {
