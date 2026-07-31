@@ -63,6 +63,19 @@ func runMidnightTask(s *discordgo.Session) error {
 	}
 	log.Printf("Channel renamed to: %s\n", weekday)
 
+	messages, err := s.ChannelMessages(channelID, 100, "", "", "")
+	if err != nil {
+		return fmt.Errorf("failed to fetch messages: %v/n", err)
+	} else {
+		ids := make([]string, len(messages))
+		for i, m := range messages {
+			ids[i] = m.ID
+		}
+		if len(ids) > 0 {
+			s.ChannelMessagesBulkDelete(channelID, ids)
+		}
+	}
+
 	image := filepath.Join(imageDir, weekday + ".png")
 
 	f, err := os.Open(image)
